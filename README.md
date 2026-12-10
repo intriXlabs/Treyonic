@@ -51,7 +51,7 @@ The bolded prefix is wrapped in `\033[1m … \033[0m`; the remainder is emitted 
 ## Usage
 
 ```cpp
-#include "treyonic.hpp"
+#include "treyonic.cpp"
 
 int main() {
     std::string text =
