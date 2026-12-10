@@ -136,15 +136,6 @@ The word splitter skips empty tokens (`if (j > i)`) so runs of spaces in the inp
 
 ---
 
-## Known limitations
-
-- **Bold is a boolean SGR attribute.** `\033[1m` is idempotent — stacking it does not produce “more bold”. The 40% rule uses it once, which is what real bionic reading does.
-- **ASCII‑centric width.** Wide characters (CJK, emoji) count as 1 byte in `word.length()` but occupy 2 terminal cells. For full correctness you'd need `wcwidth`. The current code is correct for ASCII and Latin‑1.
-- **Trailing space after the last word.** Harmless in practice, but if you're diffing terminal output byte‑for‑byte, trim it.
-- **No reflow on resize.** One‑shot renderer: construct, call `render()`, exit.
-
----
-
 ## License
 
 MIT — do whatever you want.
